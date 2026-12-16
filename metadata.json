@@ -1,0 +1,6 @@
+{
+  "name": "Feelings Studio",
+  "description": "A tactile build-and-film stop-motion studio, docu-series gallery, and therapist measurement hub where children craft clay and Lego characters to explore feelings.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private adult user account preferences for a signed-in therapist or parent/guardian. Never readable by other users.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the adult portal.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "accountType": {
+          "type": "string",
+          "description": "Preferred portal role label (UI only; never grants cross-child permissions).",
+          "enum": ["therapist", "guardian"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "accountType", "createdAt", "updatedAt"]
+    },
+    "ChildProfile": {
+      "title": "ChildProfile",
+      "description": "Master privacy boundary for a single child. Only the owning therapist and verified invited parents/guardians can access this child or their activities. Kids never log in.",
+      "type": "object",
+      "properties": {
+        "childId": {
+          "type": "string",
+          "description": "Unique identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "therapistUid": {
+          "type": "string",
+          "description": "UID of the owning therapist (or parent creator) who manages this child profile.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "therapistName": {
+          "type": "string",
+          "description": "Display name of the managing therapist or guardian.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Short child nickname or initials (e.g., A.P. or Maya).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "avatarFeeling": {
+          "type": "string",
+          "description": "Friendly picture badge feeling chosen for this child.",
+          "enum": ["happy", "sad", "angry", "scared"]
+        },
+        "guardianEmails": {
+          "type": "array",
+          "description": "Strictly bounded list (max 4) of lowercase verified parent/guardian emails permitted to view this child."
+        },
+        "parentConsent": {
+          "type": "boolean",
+          "description": "Whether parent/guardian consent has been recorded for studio activities."
+        },
+        "allowFrontCamera": {
+          "type": "boolean",
+          "description": "Whether the Film Room front camera toggle is unlocked (false by default)."
+        },
+        "volumeLimit": {
+          "type": "number",
+          "description": "Gentle max volume limit (0.2 to 1.0) for sound-sensitive children."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this child profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this child profile was last updated."
+        }
+      },
+      "required": [
+        "childId",
+        "therapistUid",
+        "therapistName",
+        "nickname",
+        "avatarFeeling",
+        "guardianEmails",
+        "parentConsent",
+        "allowFrontCamera",
+        "volumeLimit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChildActivity": {
+      "title": "ChildActivity",
+      "description": "An episode, song, film clip, or therapist observation belonging strictly to one child. Protected by the parent ChildProfile master gate.",
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "description": "Unique identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "childId": {
+          "type": "string",
+          "description": "Parent child profile ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByUid": {
+          "type": "string",
+          "description": "UID of the signed-in therapist or guardian who recorded this activity.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activityType": {
+          "type": "string",
+          "description": "Category of child activity.",
+          "enum": ["episode", "song", "film", "session"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Short activity label or session title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO calendar date YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "feeling": {
+          "type": "string",
+          "description": "Feeling explored during the activity.",
+          "enum": ["happy", "sad", "angry", "scared"]
+        },
+        "phase": {
+          "type": "string",
+          "description": "Baseline vs Feelings Studio pilot phase.",
+          "enum": ["baseline", "pilot"]
+        },
+        "activeMinutes": {
+          "type": "number",
+          "description": "Active engagement minutes (0 to 240)."
+        },
+        "therapistPrompts": {
+          "type": "number",
+          "description": "Number of therapist redirect prompts (0 to 200)."
+        },
+        "framesCaptured": {
+          "type": "number",
+          "description": "Stop-motion frames captured (0 to 500)."
+        },
+        "durationSeconds": {
+          "type": "number",
+          "description": "Recording or clip length in seconds (0 to 600)."
+        },
+        "learningStatus": {
+          "type": "string",
+          "description": "Emotional learning observation.",
+          "enum": ["independent", "with-prompt", "exploring"]
+        },
+        "detailLabel": {
+          "type": "string",
+          "description": "Story prompt, music picture label, or film mode label.",
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional therapist observation note.",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when recorded."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "activityId",
+        "childId",
+        "createdByUid",
+        "activityType",
+        "title",
+        "date",
+        "feeling",
+        "phase",
+        "activeMinutes",
+        "therapistPrompts",
+        "framesCaptured",
+        "durationSeconds",
+        "learningStatus",
+        "detailLabel",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private adult user preferences accessible exclusively by the owning verified user."
+    },
+    "/children/{childId}": {
+      "schema": { "$ref": "#/entities/ChildProfile" },
+      "description": "Child privacy boundary. Readable only by the owning therapist or invited verified parents/guardians; managed only by the owning therapist."
+    },
+    "/children/{childId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ChildActivity" },
+      "description": "Per-child activities (episodes, songs, films, therapist observations) gated strictly by the parent ChildProfile."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feelings Studio — Picture-First Emotion &amp; Stop-Motion</title>
+    <meta
+      name="description"
+      content="Explore feelings through picture-first character play, clay and Lego stop-motion filming, and offline therapist progress tracking with Feelings Studio."
+    />
+    <meta name="theme-color" content="#1D4ED8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Feelings Studio" />
+    <meta property="og:title" content="Feelings Studio — Picture-First Emotion &amp; Stop-Motion" />
+    <meta
+      property="og:description"
+      content="Explore feelings through picture-first character play, clay and Lego stop-motion filming, and offline therapist progress tracking with Feelings Studio."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Feelings Studio — Picture-First Emotion &amp; Stop-Motion" />
+    <meta
+      name="twitter:description"
+      content="Explore feelings through picture-first character play, clay and Lego stop-motion filming, and offline therapist progress tracking with Feelings Studio."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Feelings Studio",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "description": "Explore feelings through picture-first character play, clay and Lego stop-motion filming, and offline therapist progress tracking with Feelings Studio.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAFAFB] text-[#111318] antialiased selection:bg-[#1D4ED8]/15 selection:text-[#1D4ED8]">
+    <div id="root"></div>
+    <div
+      id="boot-fallback"
+      style="display:none;max-width:540px;margin:64px auto;padding:28px;border:1px solid #e5e7eb;border-radius:16px;background:#fff;font-family:system-ui,sans-serif;color:#111318"
+    >
+      <h1 style="margin:0 0 8px;font-size:20px">Feelings Studio needs a compiled build</h1>
+      <p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#4b5563">
+        The browser could not load the app bundle. If you uploaded the raw GitHub repository to static hosting, run
+        <code>npm install &amp;&amp; npm run build</code> and publish the <code>dist/</code> folder (or enable GitHub Actions in Settings &rarr; Pages).
+      </p>
+      <p id="boot-fallback-detail" style="margin:0;font-size:12px;color:#6b7280"></p>
+    </div>
+    <noscript>
+      <div style="max-width:540px;margin:64px auto;padding:24px;border:1px solid #e5e7eb;border-radius:16px;background:#fff;font-family:system-ui,sans-serif">
+        Please enable JavaScript to open Feelings Studio.
+      </div>
+    </noscript>
+    <script>
+      window.setTimeout(function () {
+        var root = document.getElementById('root');
+        var fallback = document.getElementById('boot-fallback');
+        if (root && root.childElementCount === 0 && fallback) {
+          fallback.style.display = 'block';
+        }
+      }, 3500);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
